@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dso-e2e
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+  namespace: dso-e2e
+  labels:
+    dso.fr/backup: "true"
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: writer
+  namespace: dso-e2e
+  labels:
+    dso.fr/backup-quiesce: "true"
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: writer}
+  template:
+    metadata:
+      labels:
+        app: writer
+        dso.fr/backup-quiesce: "true"
+    spec:
+      containers:
+        - name: writer
+          image: busybox:1.36
+          command: [sh, -c, "echo hello > /data/hello.txt; sleep 36000"]
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: data}

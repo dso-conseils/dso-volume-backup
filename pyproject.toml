@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dso-volume-backup"
+version = "0.1.0"
+description = "Sauvegarde et restauration de volumes OVHcloud Public Cloud pour les applications Kubernetes"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["requests>=2.28", "PyYAML>=6.0", "dso-secrets>=0.3.2"]
+
+[project.optional-dependencies]
+kube = ["kubernetes>=29"]
+test = ["pytest>=7"]
+
+[project.scripts]
+dso-volume-backup = "dso_volume_backup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
