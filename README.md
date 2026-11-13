@@ -28,6 +28,9 @@ Voir `vcfa_mock_server/deploy/k8s/backup.yaml` pour un exemple complet
 dso-volume-backup --project-id P pre-delete --namespace NS
 dso-volume-backup --project-id P backup --volume-id V --namespace NS --pvc PVC
 dso-volume-backup --project-id P list --namespace NS --region GRA9
+# Hook Argo CD PreSync : restaure seulement les PVC absents (idempotent)
+dso-volume-backup --project-id P pre-sync --namespace NS --pvc PVC \
+    --region GRA9 --storage-class SC
 dso-volume-backup --project-id P restore --namespace NS --pvc PVC \
     --region GRA9 --storage-class SC > pv.yaml
 ```

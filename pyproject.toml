@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dso-volume-backup"
-version = "0.1.0"
+version = "0.2.0"
 description = "Sauvegarde et restauration de volumes OVHcloud Public Cloud pour les applications Kubernetes"
 readme = "README.md"
 requires-python = ">=3.9"
