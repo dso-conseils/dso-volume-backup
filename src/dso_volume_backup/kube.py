@@ -33,34 +33,6 @@ def backup_targets(namespace: str) -> List[Tuple[str, str]]:
     return targets
 
 
-def pvc_exists(namespace: str, name: str) -> bool:
-    from kubernetes.client.rest import ApiException
-
-    core, _ = _clients()
-    try:
-        core.read_namespaced_persistent_volume_claim(name, namespace)
-    except ApiException as error:
-        if error.status == 404:
-            return False
-        raise
-    return True
-
-
-def pv_exists(namespace: str, pvc: str) -> bool:
-    """Vrai si un PV est deja reserve a ce PVC (restauration deja effectuee)."""
-    core, _ = _clients()
-    for pv in core.list_persistent_volume().items:
-        claim = pv.spec.claim_ref
-        if claim and claim.namespace == namespace and claim.name == pvc:
-            return True
-    return False
-
-
-def apply_persistent_volume(manifest: dict) -> None:
-    core, _ = _clients()
-    core.create_persistent_volume(manifest)
-
-
 def quiesce(namespace: str, timeout: float = 600, sleep: Callable[[float], None] = time.sleep) -> None:
     """Met a zero les Deployments/StatefulSets `dso.fr/backup-quiesce=true` et attend l'arret des pods."""
     core, apps = _clients()

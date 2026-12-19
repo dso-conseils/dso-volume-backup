@@ -39,20 +39,6 @@ def _pre_delete(args: argparse.Namespace) -> int:
     return 0
 
 
-def _pre_sync(args: argparse.Namespace) -> int:
-    from . import kube
-    from .presync import restore_if_missing
-
-    manager = _manager(args)
-    for pvc in args.pvc:
-        status = restore_if_missing(
-            manager, args.namespace, pvc, args.region, args.storage_class,
-            kube.pvc_exists, kube.pv_exists, kube.apply_persistent_volume,
-        )
-        print(f"{args.namespace}/{pvc}: {status}")
-    return 0
-
-
 def _backup(args: argparse.Namespace) -> int:
     backup = _manager(args).backup_volume(args.volume_id, backup_prefix(args.namespace, args.pvc))
     print(f"OK sauvegarde={backup['id']} ({backup['name']})")
@@ -84,15 +70,6 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("pre-delete", help="arrete l'appli puis sauvegarde ses PVC marques")
     p.add_argument("--namespace", required=True)
     p.set_defaults(func=_pre_delete)
-
-    p = sub.add_parser(
-        "pre-sync", help="restaure les PVC absents depuis leur derniere sauvegarde (hook Argo CD PreSync)"
-    )
-    p.add_argument("--namespace", required=True)
-    p.add_argument("--pvc", action="append", required=True)
-    p.add_argument("--region", required=True)
-    p.add_argument("--storage-class", required=True)
-    p.set_defaults(func=_pre_sync)
 
     p = sub.add_parser("backup", help="sauvegarde un volume detache")
     p.add_argument("--volume-id", required=True)

@@ -1,0 +1,34 @@
+# Image du package (CLI + extra kube)
+image:
+  repository: danielsoares004/dso-volume-backup
+  tag: "0.3.0"
+  pullPolicy: IfNotPresent
+
+# Projet OVHcloud Public Cloud (id) — passé en --project-id
+projectId: ""
+
+# Chemin du secret de credentials fourni par dso-secrets (--credentials-path)
+credentialsPath: infra-ovh/main/ovh/ops
+
+# Noms des ressources (vide = nom complet du release Helm)
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  # Vide = nom complet du release ; renseigner pour garder un nom existant (migration)
+  name: ""
+
+cronjob:
+  # Vide = nom complet du release ; renseigner pour garder un nom existant (migration)
+  name: ""
+  # Planning fictif : le CronJob est un gabarit, jamais exécuté automatiquement
+  schedule: "0 0 1 1 *"
+  suspend: true
+  concurrencyPolicy: Forbid
+  backoffLimit: 0
+
+# Labels supplémentaires posés sur toutes les ressources
+labels: {}
+
+# Annotations supplémentaires
+annotations: {}

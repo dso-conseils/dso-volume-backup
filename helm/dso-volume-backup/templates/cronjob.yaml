@@ -1,0 +1,32 @@
+{{- $projectId := required "values.projectId est requis (id du projet OVHcloud Public Cloud)" .Values.projectId -}}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "dso-volume-backup.cronjobName" . }}
+  labels:
+    {{- include "dso-volume-backup.labels" . | nindent 4 }}
+    dso.fr/backup-job: "true"
+  {{- with .Values.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  schedule: {{ .Values.cronjob.schedule | quote }}
+  suspend: {{ .Values.cronjob.suspend }}
+  concurrencyPolicy: {{ .Values.cronjob.concurrencyPolicy }}
+  jobTemplate:
+    spec:
+      backoffLimit: {{ .Values.cronjob.backoffLimit }}
+      template:
+        spec:
+          serviceAccountName: {{ include "dso-volume-backup.serviceAccountName" . }}
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              args:
+                - --project-id={{ $projectId }}
+                - --credentials-path={{ .Values.credentialsPath }}
+                - pre-delete
+                - --namespace={{ .Release.Namespace }}

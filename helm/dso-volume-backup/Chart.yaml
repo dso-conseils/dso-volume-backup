@@ -1,0 +1,17 @@
+apiVersion: v2
+name: dso-volume-backup
+version: 0.3.0
+appVersion: "0.3.0"
+description: >-
+  Gabarit de sauvegarde de volumes Cinder OVHcloud Public Cloud pour une
+  application Kubernetes : déploie le CronJob suspendu (label dso.fr/backup-job=true),
+  le ServiceAccount et le RBAC nécessaires au lancement de 'pre-delete'.
+type: application
+keywords:
+  - backup
+  - ovh
+  - cinder
+  - volume
+home: https://github.com/dso-conseils/dso-volume-backup
+maintainers:
+  - name: dso-conseils
