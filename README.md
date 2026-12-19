@@ -7,8 +7,9 @@ donc aux PV Cinder d'un projet OVHcloud Public Cloud.
 
 ## À quoi il sert
 
-- `pre-delete` : avant de supprimer un namespace ou une application, arrête
-  l'application et sauvegarde ses volumes marqués.
+- `pre-delete` : à lancer **avant** la suppression d'un namespace ou d'une
+  application (par un opérateur ou un pipeline CI) — il arrête l'application
+  et sauvegarde ses volumes marqués. Il ne supprime rien lui-même.
 - `restore` : recrée un nouveau volume depuis la dernière sauvegarde et
   génère le PV statique à appliquer avant le PVC.
 - `backup` / `list` : sauvegarder un volume à la main, lister les sauvegardes.
